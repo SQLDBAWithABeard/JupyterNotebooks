@@ -49,3 +49,37 @@ There are SQL and PowerShell notebooks split into various directories
 This will hold the Jupyter Notebooks and work with Binder
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/SQLDBAWithABeard/JupyterNotebooks/master?urlpath=lab)
+
+## 🚀 2026 Readiness & Local Setup
+
+This repository has been refactored to ensure long-term stability and portability.
+
+### Environment Contract
+All PowerShell-based notebooks now rely on a deterministic environment variable for module discovery. This prevents breakage when notebooks are moved or archived.
+
+- **Variable:** DBACHECKS_REPO_ROOT
+- **Purpose:** Points to the root of the repository containing the dbachecks.psd1 manifest.
+- **Usage in Notebooks:**
+  \\\powershell
+  . "/lib/init_environment.ps1"
+  \\\
+
+### Local Development (Docker)
+To run the environment locally without hardcoded paths:
+
+1. Copy the template environment file:
+   \\\ash
+   cp .env.template .env
+   \\\
+2. Edit the .env file to set your local data paths:
+   \\\nv
+   DBATOOLS_DATA_PATH=/your/local/path/to/data
+   \\\
+3. Run with Docker Compose:
+   \\\ash
+   docker-compose up
+   \\\
+
+### Architecture Notes
+- **Runtime:** Uses .NET 8 LTS.
+- **Module Loading:** Uses an absolute-path contract via lib/init_environment.ps1.
